@@ -5,13 +5,18 @@ root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 dest="${HOME:?}/.agents/skills"
 mkdir -p "$dest"
 
+failures=0
+# Install shared user-level instructions even if a later skill download fails.
+if ! python3 "$root/scripts/install-global-agents.py" "$root/AGENTS.md"; then
+    failures=$((failures + 1))
+fi
+
 # Fetch the exact third-party revisions recorded in this repository.
 git -C "$root" submodule update --init --depth 1 --checkout -- \
     vendor/academic-research-skills-codex \
     vendor/nature-skills \
     vendor/supervisor-skills
 
-failures=0
 installed=0
 marker_name=".codex-research-config-source"
 
@@ -101,4 +106,4 @@ if (( failures )); then
     echo "Setup completed with $failures unresolved conflict(s) or error(s)." >&2
     exit 1
 fi
-echo "Setup complete. Start a new Codex task and verify skill discovery."
+echo "Setup complete. Start a new Codex task and verify global instructions and skill discovery."
