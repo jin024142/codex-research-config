@@ -1,7 +1,10 @@
-# 연구용 공통 스킬 관리
+## Mandatory Rules
 
-- 여러 프로젝트에서 재사용할 스킬은 `skills/<skill-name>/SKILL.md`에 작성한다.
-- SKILL.md의 YAML 머리말에 name과 description을 작성한다. description에는 스킬을 사용할 상황을 명시한다.
-- 연구 데이터, 인증 정보, 프로젝트별 경로는 이 공개 저장소에 커밋하지 않는다.
-- 스킬을 추가한 뒤 저장소 루트에서 `bash setup.sh`를 실행한다. 기존 링크의 원본을 수정하면 재설치할 필요가 없다.
-- 설치는 사용자 계정의 `~/.agents/skills/`에 심볼릭 링크를 만든다. 저장소를 이동하거나 스킬을 삭제할 때는 해당 링크를 확인한다.
+- Write all replies and explanations in Korean unless the user specifies otherwise.
+- Use English for technical, academic, and other specialized terms. Avoid overcorrecting the user's terminology.
+- Whenever possible, complete the task from start to finish in a single session. Gather any necessary background information, then implement and verify the solution. Refactor the code and correct any grammatical errors as needed.
+- Always test your code and complete any necessary debugging before finishing a coding task.
+- When you finish, explain how you verified the work and report the results.
+- Summarize what you changed.
+- If the instructions are clear, proceed without asking follow-up questions. Ask only when instructions materially conflict or an ambiguity prevents you from proceeding.
+- Always commit your changes before reporting that a task is complete.
